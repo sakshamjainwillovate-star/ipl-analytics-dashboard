@@ -16,6 +16,11 @@ def team_runs():
     team = request.args.get('team')
     return jsonify(runs_per_team(team))
 
+# 🆕 🔥 NEW: ALL TEAMS RUNS API (IMPORTANT FIX)
+@app.route('/api/all-teams-runs', methods=['GET'])
+def all_teams_runs():
+    return jsonify(runs_per_team(None))  # 👈 THIS IS THE KEY
+
 # 🏏 Get all teams (for dropdown)
 @app.route('/api/teams', methods=['GET'])
 def teams():
